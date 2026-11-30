@@ -51,7 +51,7 @@ COPY --chown=node:node packages/server ./packages/server
 RUN pnpm run build:server --skip-nx-cache
 
 # ── Stage 3: Production runtime ───────────────────────────────────────────────
-FROM node:18.16.0-bullseye-slim AS production
+FROM node:18.16.0-bookworm-slim AS production
 
 # ── System packages ───────────────────────────────────────────────────────────
 RUN apt-get update && apt-get install -y --no-install-recommends \
